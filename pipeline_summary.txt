@@ -1,0 +1,35 @@
+================================================================================
+ITERATIVE FINE-TUNING PIPELINE - SUMMARY REPORT
+================================================================================
+
+Generated: 2026-04-19 20:03:25
+Output Directory: /a/mm/out/curation_output
+
+--------------------------------------------------------------------------------
+CONFIGURATION
+--------------------------------------------------------------------------------
+Cycles: 2
+Models per cycle: 5
+Samples per prompt: 1
+Accuracy threshold: 10.0%
+Optimized training: True
+Novelty checking: True
+LLM config: /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+
+--------------------------------------------------------------------------------
+CYCLE RESULTS
+--------------------------------------------------------------------------------
+
+Cycle 1: FAILED (fine-tuning_failed: exit_code_1)
+
+
+--------------------------------------------------------------------------------
+GENERATED FILES
+--------------------------------------------------------------------------------
+Detailed analysis: /a/mm/out/curation_output/cycle_analysis.json
+CSV metrics: /a/mm/out/curation_output/cycle_metrics.csv
+Main plots: /a/mm/out/curation_output/cycle_analysis.png
+Wilson CI plots: /a/mm/out/curation_output/plots
+All results: /a/mm/out/curation_output/all_cycles_results.json
+
+================================================================================

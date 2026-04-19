@@ -1,0 +1,580 @@
+2026-04-19 17:41:45,092 - INFO - Resolved LLM config: ds_coder_7b_olympic.json -> /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+2026-04-19 17:41:45,092 - INFO - 
+2026-04-19 17:41:45,092 - INFO - ================================================================================
+2026-04-19 17:41:45,092 - INFO - GENERATING CURATION DATA
+2026-04-19 17:41:45,092 - INFO - ================================================================================
+2026-04-19 17:41:45,092 - INFO - Target: /a/mm/out/curation_output/chat_data
+2026-04-19 17:41:45,092 - INFO - Step 1: Curating models from LEMUR...
+2026-04-19 18:21:25,252 - INFO - ✓ Curation from LEMUR completed: None
+2026-04-19 18:21:25,253 - INFO - Step 2: Building chat data using ChatPrepConfig...
+2026-04-19 18:21:25,254 - INFO -   Building train/dev/test data...
+2026-04-19 18:22:01,826 - INFO - ✓ Curation data successfully created in /a/mm/out/curation_output/chat_data
+2026-04-19 18:22:01,827 - INFO - ================================================================================
+2026-04-19 18:22:02,195 - INFO - Initializing novelty checker with original training data...
+2026-04-19 18:22:15,395 - INFO - Loaded 1457 models from training data
+2026-04-19 18:22:15,474 - INFO - ================================================================================
+2026-04-19 18:22:15,474 - INFO - VALIDATING PIPELINE PREREQUISITES
+2026-04-19 18:22:15,474 - INFO - ================================================================================
+2026-04-19 18:22:15,627 - INFO - ✓ disk_space: Disk space OK: 112.5GB available
+2026-04-19 18:22:15,627 - INFO - ✓ gpu: GPU available: NVIDIA GeForce RTX 4090 (23.5GB)
+2026-04-19 18:22:15,627 - INFO - ✓ training_data: Training data valid: 3096 examples
+2026-04-19 18:22:15,627 - INFO - ✓ llm_config: LLM config valid: open-r1/OlympicCoder-7B
+2026-04-19 18:22:15,627 - INFO - ✓ infrastructure: []
+2026-04-19 18:22:15,627 - INFO - 
+✓ All prerequisites validated successfully!
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - ITERATIVE FINE-TUNING PIPELINE
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - Base data: /a/mm/out/curation_output/chat_data
+2026-04-19 18:22:15,628 - INFO - Output dir: /a/mm/out/curation_output
+2026-04-19 18:22:15,628 - INFO - Cycles: 2
+2026-04-19 18:22:15,628 - INFO - Models per cycle: 5
+2026-04-19 18:22:15,628 - INFO - Samples per prompt: 1
+2026-04-19 18:22:15,628 - INFO - Accuracy threshold: 10.0%
+2026-04-19 18:22:15,628 - INFO - Novelty check: True
+2026-04-19 18:22:15,628 - INFO - Max retries per operation: 3
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - 
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - STARTING CYCLE 1
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - 
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - CYCLE 1: FINE-TUNING
+2026-04-19 18:22:15,628 - INFO - ================================================================================
+2026-04-19 18:22:15,628 - INFO - Training data: /a/mm/out/curation_output/chat_data
+2026-04-19 18:22:15,628 - INFO - Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce memory fragmentation
+2026-04-19 18:22:15,628 - INFO - Clearing GPU cache before fine-tuning...
+2026-04-19 18:22:15,710 - INFO - Checking for other GPU processes...
+2026-04-19 18:22:15,816 - INFO - GPU memory before fine-tuning: 23.52GB free / 23.52GB total
+2026-04-19 18:22:15,817 - INFO - Using optimized training configuration (from TuneNNGen.py defaults)
+2026-04-19 18:22:15,817 - INFO - Running fine-tuning: python -m ab.gpt.TuneNNGen --llm_conf /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json --data_dir /a/mm/out/curation_output/chat_data --learning_rate 1e-05 --weight_decay 0.01 --warmup_steps 20 --num_train_epochs 1 --logging_steps 10 --max_grad_norm 1.0 --target_modules q_proj,k_proj,v_proj,o_proj,up_proj,down_proj,gate_proj --max_new_tokens 8192 --temperature 0.2 --top_k 50 --evaluation_strategy steps --eval_steps 100 --per_device_eval_batch_size 1 --save_strategy steps --save_steps 100 --save_total_limit 3 --load_best_model_at_end --metric_for_best_model eval_loss
+2026-04-19 18:22:20,104 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 18:22:20,104 - ERROR - Check terminal output above for error details
+2026-04-19 18:22:20,104 - ERROR - Common issues:
+2026-04-19 18:22:20,104 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 18:22:20,104 - ERROR -   - Training errors: Check training data and config
+2026-04-19 18:22:54,500 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 18:22:54,500 - ERROR - Check terminal output above for error details
+2026-04-19 18:22:54,500 - ERROR - Common issues:
+2026-04-19 18:22:54,500 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 18:22:54,500 - ERROR -   - Training errors: Check training data and config
+2026-04-19 18:23:58,869 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 18:23:58,870 - ERROR - Check terminal output above for error details
+2026-04-19 18:23:58,870 - ERROR - Common issues:
+2026-04-19 18:23:58,870 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 18:23:58,870 - ERROR -   - Training errors: Check training data and config
+2026-04-19 18:26:03,270 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 18:26:03,270 - ERROR - Check terminal output above for error details
+2026-04-19 18:26:03,270 - ERROR - Common issues:
+2026-04-19 18:26:03,270 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 18:26:03,270 - ERROR -   - Training errors: Check training data and config
+2026-04-19 18:26:03,352 - ERROR - Fine-tuning failed after 3 retries (exit code: 1)
+2026-04-19 18:26:03,352 - ERROR - This cycle will be marked as failed. Pipeline will stop.
+2026-04-19 18:26:03,352 - ERROR - To resume after fixing the issue, use: --resume_from_cycle {next_cycle}
+2026-04-19 18:26:03,353 - INFO - Saved intermediate results to /a/mm/out/curation_output/all_cycles_results.json
+2026-04-19 18:26:03,353 - ERROR - Cycle 1 failed: fine-tuning_failed: exit_code_1
+2026-04-19 18:26:03,353 - ERROR - ================================================================================
+2026-04-19 18:26:03,353 - ERROR - PIPELINE STOPPED DUE TO CYCLE FAILURE
+2026-04-19 18:26:03,353 - ERROR - ================================================================================
+2026-04-19 18:26:03,353 - ERROR - Failed cycle: 1
+2026-04-19 18:26:03,353 - ERROR - Error: fine-tuning_failed: exit_code_1
+2026-04-19 18:26:03,353 - ERROR - 
+2026-04-19 18:26:03,353 - ERROR - To resume after fixing the issue:
+2026-04-19 18:26:03,353 - ERROR -   python iterative_finetune.py --resume_from_cycle 2 ...
+2026-04-19 18:26:03,353 - ERROR - 
+2026-04-19 18:26:03,353 - ERROR - The pipeline has saved all results up to this point.
+2026-04-19 18:26:03,353 - ERROR - ================================================================================
+2026-04-19 18:26:03,356 - INFO - 
+2026-04-19 18:26:03,356 - INFO - ================================================================================
+2026-04-19 18:26:03,356 - INFO - GENERATING FINAL ANALYSIS
+2026-04-19 18:26:03,356 - INFO - ================================================================================
+2026-04-19 18:26:03,356 - INFO - 
+2026-04-19 18:26:03,356 - INFO - ================================================================================
+2026-04-19 18:26:03,356 - INFO - GENERATING FINAL ANALYSIS AND REPORTS
+2026-04-19 18:26:03,356 - INFO - ================================================================================
+2026-04-19 18:26:03,356 - INFO - Running cycle analysis...
+2026-04-19 18:26:04,026 - WARNING - Cycle analysis failed: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 708, in <module>
+    main()
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 683, in main
+    save_analysis(analysis, results_dir)
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 409, in save_analysis
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'mkdir'
+
+2026-04-19 18:26:04,026 - INFO - Generating Wilson confidence interval plots...
+2026-04-19 18:26:04,400 - INFO - ✓ Wilson CI plots generated
+2026-04-19 18:26:04,400 - INFO - Creating text summary...
+2026-04-19 18:26:04,401 - INFO - ✓ Summary saved to: /a/mm/out/curation_output/pipeline_summary.txt
+2026-04-19 18:26:04,401 - WARNING - Report generation completed with 1 errors
+2026-04-19 18:26:04,401 - WARNING - 
+⚠ Report generation completed with errors
+2026-04-19 18:26:04,401 - WARNING -   - Cycle analysis failed: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 708, in <module>
+    main()
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 683, in main
+    save_analysis(analysis, results_dir)
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 409, in save_analysis
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'mkdir'
+
+2026-04-19 18:26:04,401 - INFO - 
+Pipeline results are saved. You can generate reports manually:
+2026-04-19 18:26:04,401 - INFO -   python -m ab.gpt.iterative_pipeline.analyze_cycles --results_dir /a/mm/out/curation_output
+2026-04-19 18:26:04,401 - INFO -   python -m ab.gpt.iterative_pipeline.plot_wilson_ci --results_dir /a/mm/out/curation_output
+2026-04-19 18:26:04,401 - INFO - 
+2026-04-19 18:26:04,401 - INFO - 
+2026-04-19 18:26:04,401 - INFO - ================================================================================
+2026-04-19 18:26:04,401 - INFO - PIPELINE COMPLETE
+2026-04-19 18:26:04,401 - INFO - ================================================================================
+2026-04-19 18:26:04,401 - INFO - Results saved to: /a/mm/out/curation_output/all_cycles_results.json
+2026-04-19 18:26:04,401 - INFO - 
+2026-04-19 18:26:04,401 - INFO - Summary:
+2026-04-19 19:04:30,257 - INFO - Resolved LLM config: ds_coder_7b_olympic.json -> /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+2026-04-19 19:04:30,258 - INFO - ✓ Curation data found in /a/mm/out/curation_output/chat_data
+2026-04-19 19:04:30,258 - INFO -   - Train: /a/mm/out/curation_output/chat_data/train.jsonl
+2026-04-19 19:04:30,258 - INFO -   - Test: /a/mm/out/curation_output/chat_data/test.jsonl
+2026-04-19 19:04:30,259 - INFO -   - Dev: /a/mm/out/curation_output/chat_data/dev.jsonl
+2026-04-19 19:04:31,160 - INFO - Initializing novelty checker with original training data...
+2026-04-19 19:04:44,649 - INFO - Loaded 1789 models from training data
+2026-04-19 19:04:44,760 - INFO - ================================================================================
+2026-04-19 19:04:44,760 - INFO - VALIDATING PIPELINE PREREQUISITES
+2026-04-19 19:04:44,760 - INFO - ================================================================================
+2026-04-19 19:04:45,020 - INFO - ✓ disk_space: Disk space OK: 111.0GB available
+2026-04-19 19:04:45,021 - INFO - ✓ gpu: GPU available: NVIDIA GeForce RTX 3090 (23.6GB)
+2026-04-19 19:04:45,021 - INFO - ✓ training_data: Training data valid: 3096 examples
+2026-04-19 19:04:45,021 - INFO - ✓ llm_config: LLM config valid: open-r1/OlympicCoder-7B
+2026-04-19 19:04:45,021 - INFO - ✓ infrastructure: []
+2026-04-19 19:04:45,021 - INFO - 
+✓ All prerequisites validated successfully!
+2026-04-19 19:04:45,023 - INFO - ================================================================================
+2026-04-19 19:04:45,023 - INFO - ITERATIVE FINE-TUNING PIPELINE
+2026-04-19 19:04:45,023 - INFO - ================================================================================
+2026-04-19 19:04:45,023 - INFO - Base data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:04:45,023 - INFO - Output dir: /a/mm/out/curation_output
+2026-04-19 19:04:45,023 - INFO - Cycles: 2
+2026-04-19 19:04:45,023 - INFO - Models per cycle: 5
+2026-04-19 19:04:45,023 - INFO - Samples per prompt: 1
+2026-04-19 19:04:45,023 - INFO - Accuracy threshold: 10.0%
+2026-04-19 19:04:45,023 - INFO - Novelty check: True
+2026-04-19 19:04:45,023 - INFO - Max retries per operation: 3
+2026-04-19 19:04:45,023 - INFO - ================================================================================
+2026-04-19 19:04:45,023 - INFO - 
+2026-04-19 19:04:45,023 - INFO - ================================================================================
+2026-04-19 19:04:45,023 - INFO - STARTING CYCLE 1
+2026-04-19 19:04:45,023 - INFO - ================================================================================
+2026-04-19 19:04:45,024 - INFO - 
+2026-04-19 19:04:45,024 - INFO - ================================================================================
+2026-04-19 19:04:45,024 - INFO - CYCLE 1: FINE-TUNING
+2026-04-19 19:04:45,024 - INFO - ================================================================================
+2026-04-19 19:04:45,024 - INFO - Training data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:04:45,024 - INFO - Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce memory fragmentation
+2026-04-19 19:04:45,024 - INFO - Clearing GPU cache before fine-tuning...
+2026-04-19 19:04:45,122 - INFO - Checking for other GPU processes...
+2026-04-19 19:04:45,246 - INFO - GPU memory before fine-tuning: 23.56GB free / 23.56GB total
+2026-04-19 19:04:45,247 - INFO - Using optimized training configuration (from TuneNNGen.py defaults)
+2026-04-19 19:04:45,247 - INFO - Running fine-tuning: python -m ab.gpt.TuneNNGen --llm_conf /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json --data_dir /a/mm/out/curation_output/chat_data --learning_rate 1e-05 --weight_decay 0.01 --warmup_steps 20 --num_train_epochs 1 --logging_steps 10 --max_grad_norm 1.0 --target_modules q_proj,k_proj,v_proj,o_proj,up_proj,down_proj,gate_proj --max_new_tokens 8192 --temperature 0.2 --top_k 50 --evaluation_strategy steps --eval_steps 100 --per_device_eval_batch_size 1 --save_strategy steps --save_steps 100 --save_total_limit 3 --load_best_model_at_end --metric_for_best_model eval_loss
+2026-04-19 19:04:50,018 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:04:50,019 - ERROR - Check terminal output above for error details
+2026-04-19 19:04:50,019 - ERROR - Common issues:
+2026-04-19 19:04:50,019 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:04:50,019 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:05:24,781 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:05:24,782 - ERROR - Check terminal output above for error details
+2026-04-19 19:05:24,782 - ERROR - Common issues:
+2026-04-19 19:05:24,782 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:05:24,782 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:06:29,689 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:06:29,690 - ERROR - Check terminal output above for error details
+2026-04-19 19:06:29,690 - ERROR - Common issues:
+2026-04-19 19:06:29,690 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:06:29,690 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:16:14,468 - INFO - Resolved LLM config: ds_coder_7b_olympic.json -> /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+2026-04-19 19:16:14,474 - INFO - ✓ Curation data found in /a/mm/out/curation_output/chat_data
+2026-04-19 19:16:14,474 - INFO -   - Train: /a/mm/out/curation_output/chat_data/train.jsonl
+2026-04-19 19:16:14,474 - INFO -   - Test: /a/mm/out/curation_output/chat_data/test.jsonl
+2026-04-19 19:16:14,474 - INFO -   - Dev: /a/mm/out/curation_output/chat_data/dev.jsonl
+2026-04-19 19:16:14,838 - INFO - Initializing novelty checker with original training data...
+2026-04-19 19:16:27,781 - INFO - Loaded 1789 models from training data
+2026-04-19 19:16:27,886 - INFO - ================================================================================
+2026-04-19 19:16:27,886 - INFO - VALIDATING PIPELINE PREREQUISITES
+2026-04-19 19:16:27,886 - INFO - ================================================================================
+2026-04-19 19:16:28,049 - INFO - ✓ disk_space: Disk space OK: 110.8GB available
+2026-04-19 19:16:28,049 - INFO - ✓ gpu: GPU available: NVIDIA GeForce RTX 4090 (23.5GB)
+2026-04-19 19:16:28,049 - INFO - ✓ training_data: Training data valid: 3096 examples
+2026-04-19 19:16:28,049 - INFO - ✓ llm_config: LLM config valid: open-r1/OlympicCoder-7B
+2026-04-19 19:16:28,049 - INFO - ✓ infrastructure: []
+2026-04-19 19:16:28,049 - INFO - 
+✓ All prerequisites validated successfully!
+2026-04-19 19:16:28,050 - INFO - ================================================================================
+2026-04-19 19:16:28,050 - INFO - ITERATIVE FINE-TUNING PIPELINE
+2026-04-19 19:16:28,050 - INFO - ================================================================================
+2026-04-19 19:16:28,051 - INFO - Base data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:16:28,051 - INFO - Output dir: /a/mm/out/curation_output
+2026-04-19 19:16:28,051 - INFO - Cycles: 2
+2026-04-19 19:16:28,051 - INFO - Models per cycle: 5
+2026-04-19 19:16:28,051 - INFO - Samples per prompt: 1
+2026-04-19 19:16:28,051 - INFO - Accuracy threshold: 10.0%
+2026-04-19 19:16:28,051 - INFO - Novelty check: True
+2026-04-19 19:16:28,051 - INFO - Max retries per operation: 3
+2026-04-19 19:16:28,051 - INFO - ================================================================================
+2026-04-19 19:16:28,051 - INFO - 
+2026-04-19 19:16:28,051 - INFO - ================================================================================
+2026-04-19 19:16:28,051 - INFO - STARTING CYCLE 1
+2026-04-19 19:16:28,051 - INFO - ================================================================================
+2026-04-19 19:16:28,051 - INFO - 
+2026-04-19 19:16:28,051 - INFO - ================================================================================
+2026-04-19 19:16:28,051 - INFO - CYCLE 1: FINE-TUNING
+2026-04-19 19:16:28,051 - INFO - ================================================================================
+2026-04-19 19:16:28,051 - INFO - Training data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:16:28,051 - INFO - Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce memory fragmentation
+2026-04-19 19:16:28,051 - INFO - Clearing GPU cache before fine-tuning...
+2026-04-19 19:16:28,129 - INFO - Checking for other GPU processes...
+2026-04-19 19:16:28,230 - INFO - GPU memory before fine-tuning: 23.52GB free / 23.52GB total
+2026-04-19 19:16:28,230 - INFO - Using optimized training configuration (from TuneNNGen.py defaults)
+2026-04-19 19:16:28,230 - INFO - Running fine-tuning: python -m ab.gpt.TuneNNGen --llm_conf /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json --data_dir /a/mm/out/curation_output/chat_data --learning_rate 1e-05 --weight_decay 0.01 --warmup_steps 20 --num_train_epochs 1 --logging_steps 10 --max_grad_norm 1.0 --target_modules q_proj,k_proj,v_proj,o_proj,up_proj,down_proj,gate_proj --max_new_tokens 8192 --temperature 0.2 --top_k 50 --evaluation_strategy steps --eval_steps 100 --per_device_eval_batch_size 1 --save_strategy steps --save_steps 100 --save_total_limit 3 --load_best_model_at_end --metric_for_best_model eval_loss
+2026-04-19 19:16:32,972 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:16:32,972 - ERROR - Check terminal output above for error details
+2026-04-19 19:16:32,972 - ERROR - Common issues:
+2026-04-19 19:16:32,973 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:16:32,973 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:17:09,535 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:17:09,536 - ERROR - Check terminal output above for error details
+2026-04-19 19:17:09,536 - ERROR - Common issues:
+2026-04-19 19:17:09,536 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:17:09,536 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:18:16,106 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:18:16,768 - ERROR - Check terminal output above for error details
+2026-04-19 19:18:16,769 - ERROR - Common issues:
+2026-04-19 19:18:16,769 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:18:16,769 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:27:35,062 - INFO - Resolved LLM config: ds_coder_7b_olympic.json -> /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+2026-04-19 19:27:35,064 - INFO - ✓ Curation data found in /a/mm/out/curation_output/chat_data
+2026-04-19 19:27:35,065 - INFO -   - Train: /a/mm/out/curation_output/chat_data/train.jsonl
+2026-04-19 19:27:35,065 - INFO -   - Test: /a/mm/out/curation_output/chat_data/test.jsonl
+2026-04-19 19:27:35,065 - INFO -   - Dev: /a/mm/out/curation_output/chat_data/dev.jsonl
+2026-04-19 19:27:35,535 - INFO - Initializing novelty checker with original training data...
+2026-04-19 19:27:48,841 - INFO - Loaded 1789 models from training data
+2026-04-19 19:27:48,947 - INFO - ================================================================================
+2026-04-19 19:27:48,947 - INFO - VALIDATING PIPELINE PREREQUISITES
+2026-04-19 19:27:48,947 - INFO - ================================================================================
+2026-04-19 19:27:49,193 - INFO - ✓ disk_space: Disk space OK: 110.3GB available
+2026-04-19 19:27:49,193 - INFO - ✓ gpu: GPU available: NVIDIA GeForce RTX 3090 (23.6GB)
+2026-04-19 19:27:49,193 - INFO - ✓ training_data: Training data valid: 3096 examples
+2026-04-19 19:27:49,193 - INFO - ✓ llm_config: LLM config valid: open-r1/OlympicCoder-7B
+2026-04-19 19:27:49,193 - INFO - ✓ infrastructure: []
+2026-04-19 19:27:49,193 - INFO - 
+✓ All prerequisites validated successfully!
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - ITERATIVE FINE-TUNING PIPELINE
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - Base data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:27:49,194 - INFO - Output dir: /a/mm/out/curation_output
+2026-04-19 19:27:49,194 - INFO - Cycles: 2
+2026-04-19 19:27:49,194 - INFO - Models per cycle: 5
+2026-04-19 19:27:49,194 - INFO - Samples per prompt: 1
+2026-04-19 19:27:49,194 - INFO - Accuracy threshold: 10.0%
+2026-04-19 19:27:49,194 - INFO - Novelty check: True
+2026-04-19 19:27:49,194 - INFO - Max retries per operation: 3
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - 
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - STARTING CYCLE 1
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - 
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - CYCLE 1: FINE-TUNING
+2026-04-19 19:27:49,194 - INFO - ================================================================================
+2026-04-19 19:27:49,194 - INFO - Training data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:27:49,194 - INFO - Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce memory fragmentation
+2026-04-19 19:27:49,194 - INFO - Clearing GPU cache before fine-tuning...
+2026-04-19 19:27:49,292 - INFO - Checking for other GPU processes...
+2026-04-19 19:27:49,432 - INFO - GPU memory before fine-tuning: 23.56GB free / 23.56GB total
+2026-04-19 19:27:49,432 - INFO - Using optimized training configuration (from TuneNNGen.py defaults)
+2026-04-19 19:27:49,432 - INFO - Running fine-tuning: python -m ab.gpt.TuneNNGen --llm_conf /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json --data_dir /a/mm/out/curation_output/chat_data --learning_rate 1e-05 --weight_decay 0.01 --warmup_steps 20 --num_train_epochs 1 --logging_steps 10 --max_grad_norm 1.0 --target_modules q_proj,k_proj,v_proj,o_proj,up_proj,down_proj,gate_proj --max_new_tokens 8192 --temperature 0.2 --top_k 50 --evaluation_strategy steps --eval_steps 100 --per_device_eval_batch_size 1 --save_strategy steps --save_steps 100 --save_total_limit 3 --load_best_model_at_end --metric_for_best_model eval_loss
+2026-04-19 19:27:54,290 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:27:54,290 - ERROR - Check terminal output above for error details
+2026-04-19 19:27:54,290 - ERROR - Common issues:
+2026-04-19 19:27:54,290 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:27:54,290 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:28:29,016 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:28:29,016 - ERROR - Check terminal output above for error details
+2026-04-19 19:28:29,016 - ERROR - Common issues:
+2026-04-19 19:28:29,016 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:28:29,016 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:29:33,895 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:29:33,895 - ERROR - Check terminal output above for error details
+2026-04-19 19:29:33,895 - ERROR - Common issues:
+2026-04-19 19:29:33,895 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:29:33,895 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:31:38,798 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:31:38,798 - ERROR - Check terminal output above for error details
+2026-04-19 19:31:38,798 - ERROR - Common issues:
+2026-04-19 19:31:38,798 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:31:38,798 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:31:38,897 - ERROR - Fine-tuning failed after 3 retries (exit code: 1)
+2026-04-19 19:31:38,897 - ERROR - This cycle will be marked as failed. Pipeline will stop.
+2026-04-19 19:31:38,897 - ERROR - To resume after fixing the issue, use: --resume_from_cycle {next_cycle}
+2026-04-19 19:31:38,898 - INFO - Saved intermediate results to /a/mm/out/curation_output/all_cycles_results.json
+2026-04-19 19:31:38,898 - ERROR - Cycle 1 failed: fine-tuning_failed: exit_code_1
+2026-04-19 19:31:38,898 - ERROR - ================================================================================
+2026-04-19 19:31:38,898 - ERROR - PIPELINE STOPPED DUE TO CYCLE FAILURE
+2026-04-19 19:31:38,898 - ERROR - ================================================================================
+2026-04-19 19:31:38,898 - ERROR - Failed cycle: 1
+2026-04-19 19:31:38,898 - ERROR - Error: fine-tuning_failed: exit_code_1
+2026-04-19 19:31:38,898 - ERROR - 
+2026-04-19 19:31:38,898 - ERROR - To resume after fixing the issue:
+2026-04-19 19:31:38,899 - ERROR -   python iterative_finetune.py --resume_from_cycle 2 ...
+2026-04-19 19:31:38,899 - ERROR - 
+2026-04-19 19:31:38,899 - ERROR - The pipeline has saved all results up to this point.
+2026-04-19 19:31:38,899 - ERROR - ================================================================================
+2026-04-19 19:31:38,899 - INFO - 
+2026-04-19 19:31:38,899 - INFO - ================================================================================
+2026-04-19 19:31:38,899 - INFO - GENERATING FINAL ANALYSIS
+2026-04-19 19:31:38,899 - INFO - ================================================================================
+2026-04-19 19:31:38,899 - INFO - 
+2026-04-19 19:31:38,899 - INFO - ================================================================================
+2026-04-19 19:31:38,899 - INFO - GENERATING FINAL ANALYSIS AND REPORTS
+2026-04-19 19:31:38,899 - INFO - ================================================================================
+2026-04-19 19:31:38,899 - INFO - Running cycle analysis...
+2026-04-19 19:31:40,762 - WARNING - Cycle analysis failed: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 708, in <module>
+    main()
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 683, in main
+    save_analysis(analysis, results_dir)
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 409, in save_analysis
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'mkdir'
+
+2026-04-19 19:31:40,762 - INFO - Generating Wilson confidence interval plots...
+2026-04-19 19:31:41,259 - INFO - ✓ Wilson CI plots generated
+2026-04-19 19:31:41,259 - INFO - Creating text summary...
+2026-04-19 19:31:41,261 - INFO - ✓ Summary saved to: /a/mm/out/curation_output/pipeline_summary.txt
+2026-04-19 19:31:41,261 - WARNING - Report generation completed with 1 errors
+2026-04-19 19:31:41,261 - WARNING - 
+⚠ Report generation completed with errors
+2026-04-19 19:31:41,261 - WARNING -   - Cycle analysis failed: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 708, in <module>
+    main()
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 683, in main
+    save_analysis(analysis, results_dir)
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 409, in save_analysis
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'mkdir'
+
+2026-04-19 19:31:41,261 - INFO - 
+Pipeline results are saved. You can generate reports manually:
+2026-04-19 19:31:41,261 - INFO -   python -m ab.gpt.iterative_pipeline.analyze_cycles --results_dir /a/mm/out/curation_output
+2026-04-19 19:31:41,261 - INFO -   python -m ab.gpt.iterative_pipeline.plot_wilson_ci --results_dir /a/mm/out/curation_output
+2026-04-19 19:31:41,261 - INFO - 
+2026-04-19 19:31:41,261 - INFO - 
+2026-04-19 19:31:41,261 - INFO - ================================================================================
+2026-04-19 19:31:41,261 - INFO - PIPELINE COMPLETE
+2026-04-19 19:31:41,262 - INFO - ================================================================================
+2026-04-19 19:31:41,262 - INFO - Results saved to: /a/mm/out/curation_output/all_cycles_results.json
+2026-04-19 19:31:41,262 - INFO - 
+2026-04-19 19:31:41,262 - INFO - Summary:
+2026-04-19 19:48:05,098 - INFO - Resolved LLM config: ds_coder_7b_olympic.json -> /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+2026-04-19 19:48:05,100 - INFO - ✓ Curation data found in /a/mm/out/curation_output/chat_data
+2026-04-19 19:48:05,100 - INFO -   - Train: /a/mm/out/curation_output/chat_data/train.jsonl
+2026-04-19 19:48:05,100 - INFO -   - Test: /a/mm/out/curation_output/chat_data/test.jsonl
+2026-04-19 19:48:05,100 - INFO -   - Dev: /a/mm/out/curation_output/chat_data/dev.jsonl
+2026-04-19 19:48:05,559 - INFO - Initializing novelty checker with original training data...
+2026-04-19 19:48:18,121 - INFO - Loaded 1789 models from training data
+2026-04-19 19:48:19,098 - INFO - ================================================================================
+2026-04-19 19:48:19,098 - INFO - VALIDATING PIPELINE PREREQUISITES
+2026-04-19 19:48:19,098 - INFO - ================================================================================
+2026-04-19 19:48:20,311 - INFO - ✓ disk_space: Disk space OK: 109.7GB available
+2026-04-19 19:48:20,311 - INFO - ✓ gpu: GPU available: NVIDIA GeForce RTX 3090 (23.6GB)
+2026-04-19 19:48:20,311 - INFO - ✓ training_data: Training data valid: 3096 examples
+2026-04-19 19:48:20,311 - INFO - ✓ llm_config: LLM config valid: open-r1/OlympicCoder-7B
+2026-04-19 19:48:20,311 - INFO - ✓ infrastructure: []
+2026-04-19 19:48:20,311 - INFO - 
+✓ All prerequisites validated successfully!
+2026-04-19 19:48:20,315 - INFO - ================================================================================
+2026-04-19 19:48:20,315 - INFO - ITERATIVE FINE-TUNING PIPELINE
+2026-04-19 19:48:20,315 - INFO - ================================================================================
+2026-04-19 19:48:20,315 - INFO - Base data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:48:20,315 - INFO - Output dir: /a/mm/out/curation_output
+2026-04-19 19:48:20,315 - INFO - Cycles: 2
+2026-04-19 19:48:20,315 - INFO - Models per cycle: 5
+2026-04-19 19:48:20,315 - INFO - Samples per prompt: 1
+2026-04-19 19:48:20,316 - INFO - Accuracy threshold: 10.0%
+2026-04-19 19:48:20,316 - INFO - Novelty check: True
+2026-04-19 19:48:20,316 - INFO - Max retries per operation: 3
+2026-04-19 19:48:20,316 - INFO - ================================================================================
+2026-04-19 19:48:20,316 - INFO - 
+2026-04-19 19:48:20,316 - INFO - ================================================================================
+2026-04-19 19:48:20,316 - INFO - STARTING CYCLE 1
+2026-04-19 19:48:20,316 - INFO - ================================================================================
+2026-04-19 19:48:20,316 - INFO - 
+2026-04-19 19:48:20,316 - INFO - ================================================================================
+2026-04-19 19:48:20,316 - INFO - CYCLE 1: FINE-TUNING
+2026-04-19 19:48:20,316 - INFO - ================================================================================
+2026-04-19 19:48:20,316 - INFO - Training data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:48:20,316 - INFO - Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce memory fragmentation
+2026-04-19 19:48:20,316 - INFO - Clearing GPU cache before fine-tuning...
+2026-04-19 19:48:20,408 - INFO - Checking for other GPU processes...
+2026-04-19 19:48:20,528 - INFO - GPU memory before fine-tuning: 23.56GB free / 23.56GB total
+2026-04-19 19:48:20,590 - INFO - Using optimized training configuration (from TuneNNGen.py defaults)
+2026-04-19 19:48:20,590 - INFO - Running fine-tuning: python -m ab.gpt.TuneNNGen --llm_conf /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json --data_dir /a/mm/out/curation_output/chat_data --learning_rate 1e-05 --weight_decay 0.01 --warmup_steps 20 --num_train_epochs 1 --logging_steps 10 --max_grad_norm 1.0 --target_modules q_proj,k_proj,v_proj,o_proj,up_proj,down_proj,gate_proj --max_new_tokens 8192 --temperature 0.2 --top_k 50 --evaluation_strategy steps --eval_steps 100 --per_device_eval_batch_size 1 --save_strategy steps --save_steps 100 --save_total_limit 3 --load_best_model_at_end --metric_for_best_model eval_loss
+2026-04-19 19:48:27,062 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:48:27,063 - ERROR - Check terminal output above for error details
+2026-04-19 19:48:27,063 - ERROR - Common issues:
+2026-04-19 19:48:27,063 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:48:27,063 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:49:01,882 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:49:01,882 - ERROR - Check terminal output above for error details
+2026-04-19 19:49:01,882 - ERROR - Common issues:
+2026-04-19 19:49:01,882 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:49:01,882 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:50:06,484 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:50:06,484 - ERROR - Check terminal output above for error details
+2026-04-19 19:50:06,484 - ERROR - Common issues:
+2026-04-19 19:50:06,484 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:50:06,484 - ERROR -   - Training errors: Check training data and config
+2026-04-19 19:59:15,765 - INFO - Resolved LLM config: ds_coder_7b_olympic.json -> /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json
+2026-04-19 19:59:15,767 - INFO - ✓ Curation data found in /a/mm/out/curation_output/chat_data
+2026-04-19 19:59:15,767 - INFO -   - Train: /a/mm/out/curation_output/chat_data/train.jsonl
+2026-04-19 19:59:15,767 - INFO -   - Test: /a/mm/out/curation_output/chat_data/test.jsonl
+2026-04-19 19:59:15,767 - INFO -   - Dev: /a/mm/out/curation_output/chat_data/dev.jsonl
+2026-04-19 19:59:16,204 - INFO - Initializing novelty checker with original training data...
+2026-04-19 19:59:29,211 - INFO - Loaded 1789 models from training data
+2026-04-19 19:59:29,316 - INFO - ================================================================================
+2026-04-19 19:59:29,317 - INFO - VALIDATING PIPELINE PREREQUISITES
+2026-04-19 19:59:29,317 - INFO - ================================================================================
+2026-04-19 19:59:29,478 - INFO - ✓ disk_space: Disk space OK: 109.4GB available
+2026-04-19 19:59:29,478 - INFO - ✓ gpu: GPU available: NVIDIA GeForce RTX 4090 (23.5GB)
+2026-04-19 19:59:29,478 - INFO - ✓ training_data: Training data valid: 3096 examples
+2026-04-19 19:59:29,478 - INFO - ✓ llm_config: LLM config valid: open-r1/OlympicCoder-7B
+2026-04-19 19:59:29,478 - INFO - ✓ infrastructure: []
+2026-04-19 19:59:29,478 - INFO - 
+✓ All prerequisites validated successfully!
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - ITERATIVE FINE-TUNING PIPELINE
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - Base data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:59:29,479 - INFO - Output dir: /a/mm/out/curation_output
+2026-04-19 19:59:29,479 - INFO - Cycles: 2
+2026-04-19 19:59:29,479 - INFO - Models per cycle: 5
+2026-04-19 19:59:29,479 - INFO - Samples per prompt: 1
+2026-04-19 19:59:29,479 - INFO - Accuracy threshold: 10.0%
+2026-04-19 19:59:29,479 - INFO - Novelty check: True
+2026-04-19 19:59:29,479 - INFO - Max retries per operation: 3
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - 
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - STARTING CYCLE 1
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - 
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - CYCLE 1: FINE-TUNING
+2026-04-19 19:59:29,479 - INFO - ================================================================================
+2026-04-19 19:59:29,479 - INFO - Training data: /a/mm/out/curation_output/chat_data
+2026-04-19 19:59:29,479 - INFO - Set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce memory fragmentation
+2026-04-19 19:59:29,479 - INFO - Clearing GPU cache before fine-tuning...
+2026-04-19 19:59:29,570 - INFO - Checking for other GPU processes...
+2026-04-19 19:59:29,688 - INFO - GPU memory before fine-tuning: 23.52GB free / 23.52GB total
+2026-04-19 19:59:29,688 - INFO - Using optimized training configuration (from TuneNNGen.py defaults)
+2026-04-19 19:59:29,688 - INFO - Running fine-tuning: python -m ab.gpt.TuneNNGen --llm_conf /a/mm/ab/gpt/conf/llm/ds_coder_7b_olympic.json --data_dir /a/mm/out/curation_output/chat_data --learning_rate 1e-05 --weight_decay 0.01 --warmup_steps 20 --num_train_epochs 1 --logging_steps 10 --max_grad_norm 1.0 --target_modules q_proj,k_proj,v_proj,o_proj,up_proj,down_proj,gate_proj --max_new_tokens 8192 --temperature 0.2 --top_k 50 --evaluation_strategy steps --eval_steps 100 --per_device_eval_batch_size 1 --save_strategy steps --save_steps 100 --save_total_limit 3 --load_best_model_at_end --metric_for_best_model eval_loss
+2026-04-19 19:59:34,143 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 19:59:34,143 - ERROR - Check terminal output above for error details
+2026-04-19 19:59:34,143 - ERROR - Common issues:
+2026-04-19 19:59:34,143 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 19:59:34,143 - ERROR -   - Training errors: Check training data and config
+2026-04-19 20:00:08,692 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 20:00:08,692 - ERROR - Check terminal output above for error details
+2026-04-19 20:00:08,693 - ERROR - Common issues:
+2026-04-19 20:00:08,693 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 20:00:08,693 - ERROR -   - Training errors: Check training data and config
+2026-04-19 20:01:13,255 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 20:01:13,256 - ERROR - Check terminal output above for error details
+2026-04-19 20:01:13,256 - ERROR - Common issues:
+2026-04-19 20:01:13,256 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 20:01:13,256 - ERROR -   - Training errors: Check training data and config
+2026-04-19 20:03:19,372 - ERROR - Fine-tuning command failed with exit code 1
+2026-04-19 20:03:20,672 - ERROR - Check terminal output above for error details
+2026-04-19 20:03:20,672 - ERROR - Common issues:
+2026-04-19 20:03:20,672 - ERROR -   - CUDA out of memory: Free GPU memory or enable DeepSpeed
+2026-04-19 20:03:20,672 - ERROR -   - Training errors: Check training data and config
+2026-04-19 20:03:20,763 - ERROR - Fine-tuning failed after 3 retries (exit code: 1)
+2026-04-19 20:03:20,763 - ERROR - This cycle will be marked as failed. Pipeline will stop.
+2026-04-19 20:03:20,764 - ERROR - To resume after fixing the issue, use: --resume_from_cycle {next_cycle}
+2026-04-19 20:03:20,765 - INFO - Saved intermediate results to /a/mm/out/curation_output/all_cycles_results.json
+2026-04-19 20:03:20,765 - ERROR - Cycle 1 failed: fine-tuning_failed: exit_code_1
+2026-04-19 20:03:20,766 - ERROR - ================================================================================
+2026-04-19 20:03:20,766 - ERROR - PIPELINE STOPPED DUE TO CYCLE FAILURE
+2026-04-19 20:03:20,766 - ERROR - ================================================================================
+2026-04-19 20:03:20,766 - ERROR - Failed cycle: 1
+2026-04-19 20:03:20,766 - ERROR - Error: fine-tuning_failed: exit_code_1
+2026-04-19 20:03:20,766 - ERROR - 
+2026-04-19 20:03:20,766 - ERROR - To resume after fixing the issue:
+2026-04-19 20:03:20,766 - ERROR -   python iterative_finetune.py --resume_from_cycle 2 ...
+2026-04-19 20:03:20,766 - ERROR - 
+2026-04-19 20:03:20,766 - ERROR - The pipeline has saved all results up to this point.
+2026-04-19 20:03:20,766 - ERROR - ================================================================================
+2026-04-19 20:03:20,767 - INFO - 
+2026-04-19 20:03:20,767 - INFO - ================================================================================
+2026-04-19 20:03:20,767 - INFO - GENERATING FINAL ANALYSIS
+2026-04-19 20:03:20,767 - INFO - ================================================================================
+2026-04-19 20:03:20,767 - INFO - 
+2026-04-19 20:03:20,767 - INFO - ================================================================================
+2026-04-19 20:03:20,767 - INFO - GENERATING FINAL ANALYSIS AND REPORTS
+2026-04-19 20:03:20,767 - INFO - ================================================================================
+2026-04-19 20:03:20,767 - INFO - Running cycle analysis...
+2026-04-19 20:03:24,541 - WARNING - Cycle analysis failed: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 708, in <module>
+    main()
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 683, in main
+    save_analysis(analysis, results_dir)
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 409, in save_analysis
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'mkdir'
+
+2026-04-19 20:03:24,541 - INFO - Generating Wilson confidence interval plots...
+2026-04-19 20:03:24,918 - INFO - ✓ Wilson CI plots generated
+2026-04-19 20:03:24,918 - INFO - Creating text summary...
+2026-04-19 20:03:25,970 - INFO - ✓ Summary saved to: /a/mm/out/curation_output/pipeline_summary.txt
+2026-04-19 20:03:25,970 - WARNING - Report generation completed with 1 errors
+2026-04-19 20:03:25,970 - WARNING - 
+⚠ Report generation completed with errors
+2026-04-19 20:03:25,970 - WARNING -   - Cycle analysis failed: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 708, in <module>
+    main()
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 683, in main
+    save_analysis(analysis, results_dir)
+  File "/a/mm/ab/gpt/iterative_pipeline/analyze_cycles.py", line 409, in save_analysis
+    output_dir.mkdir(parents=True, exist_ok=True)
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'mkdir'
+
+2026-04-19 20:03:25,971 - INFO - 
+Pipeline results are saved. You can generate reports manually:
+2026-04-19 20:03:25,971 - INFO -   python -m ab.gpt.iterative_pipeline.analyze_cycles --results_dir /a/mm/out/curation_output
+2026-04-19 20:03:25,971 - INFO -   python -m ab.gpt.iterative_pipeline.plot_wilson_ci --results_dir /a/mm/out/curation_output
+2026-04-19 20:03:25,971 - INFO - 
+2026-04-19 20:03:25,971 - INFO - 
+2026-04-19 20:03:25,971 - INFO - ================================================================================
+2026-04-19 20:03:25,971 - INFO - PIPELINE COMPLETE
+2026-04-19 20:03:25,971 - INFO - ================================================================================
+2026-04-19 20:03:25,971 - INFO - Results saved to: /a/mm/out/curation_output/all_cycles_results.json
+2026-04-19 20:03:25,971 - INFO - 
+2026-04-19 20:03:25,971 - INFO - Summary:
